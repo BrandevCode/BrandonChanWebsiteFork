@@ -253,8 +253,6 @@ export function NotionPage({ site, recordMap, error, pageId }: types.PageProps) 
   const socialDescription =
     getPageProperty<string>("Description", block, recordMap) || config.description;
 
-  const rootBlock = recordMap.block[pageId];
-
   return (
     <>
       <PageHead
@@ -272,8 +270,7 @@ export function NotionPage({ site, recordMap, error, pageId }: types.PageProps) 
 
       <NotionRenderer
         bodyClassName={cs(styles.notion, pageId === site.rootNotionPageId && "index-page")}
-        // darkMode={mounted ? isDarkMode : false}
-        darkMode={false}
+        darkMode={mounted ? isDarkMode : false}
         components={notionRendererComponents}
         recordMap={recordMap}
         rootPageId={site.rootNotionPageId}
