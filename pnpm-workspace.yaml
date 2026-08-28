@@ -13,3 +13,7 @@ minimumReleaseAgeExclude:
   - notion-utils
 
 packageManagerStrict: false
+
+allowBuilds:
+  core-js: true
+  simple-git-hooks: true
