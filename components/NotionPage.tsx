@@ -233,21 +233,6 @@ export function NotionPage({ site, recordMap, error, pageId }: types.PageProps) 
 
   const title = getBlockTitle(block, recordMap) || site.name;
 
-  // console.log('notion page', {
-  //   isDev: config.isDev,
-  //   title,
-  //   pageId,
-  //   rootNotionPageId: site.rootNotionPageId,
-  //   recordMap
-  // })
-
-  console.log("notion page", {
-    isDev: config.isDev,
-    title,
-    pageId,
-    rootNotionPageId: site.rootNotionPageId,
-  });
-
   if (!config.isServer) {
     // add important objects to the window global for easy debugging
     const g = window as any;
@@ -269,25 +254,6 @@ export function NotionPage({ site, recordMap, error, pageId }: types.PageProps) 
     getPageProperty<string>("Description", block, recordMap) || config.description;
 
   const rootBlock = recordMap.block[pageId];
-
-  console.log(
-    "POSTS BLOCKS",
-    Object.entries(recordMap.block)
-      .filter(([, entry]: [string, any]) => JSON.stringify(entry).includes("Posts"))
-      .map(([id, entry]: [string, any]) => ({
-        id,
-        type: entry?.value?.type,
-        properties: entry?.value?.properties,
-        content: entry?.value?.content,
-      })),
-  );
-
-  console.log("notion page", {
-    isDev: config.isDev,
-    title,
-    pageId,
-    rootNotionPageId: site.rootNotionPageId,
-  });
 
   return (
     <>
