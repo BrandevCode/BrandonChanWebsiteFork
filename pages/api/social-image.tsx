@@ -1,135 +1,120 @@
-import ky from 'ky'
-import { type NextApiRequest, type NextApiResponse } from 'next'
-import { ImageResponse } from 'next/og'
-import { type PageBlock } from 'notion-types'
-import {
-  getBlockIcon,
-  getBlockTitle,
-  getPageProperty,
-  isUrl,
-  parsePageId
-} from 'notion-utils'
+// import ky from 'ky'
+import { type NextApiRequest, type NextApiResponse } from "next";
+import { ImageResponse } from "next/og";
+import { type PageBlock } from "notion-types";
+import { getBlockIcon, getBlockTitle, getPageProperty, isUrl, parsePageId } from "notion-utils";
 
-import * as libConfig from '@/lib/config'
-import interSemiBoldFont from '@/lib/fonts/inter-semibold'
-import { mapImageUrl } from '@/lib/map-image-url'
-import { notion } from '@/lib/notion-api'
-import { getBlockValue } from '@/lib/notion-helpers'
-import { type NotionPageInfo, type PageError } from '@/lib/types'
+import * as libConfig from "@/lib/config";
+import interSemiBoldFont from "@/lib/fonts/inter-semibold";
+import { mapImageUrl } from "@/lib/map-image-url";
+import { notion } from "@/lib/notion-api";
+import { getBlockValue } from "@/lib/notion-helpers";
+import { type NotionPageInfo, type PageError } from "@/lib/types";
 
-export const runtime = 'edge'
+export const runtime = "edge";
 
-export default async function OGImage(
-  req: NextApiRequest,
-  res: NextApiResponse
-) {
-  const { searchParams } = new URL(req.url!)
-  const pageId = parsePageId(
-    searchParams.get('id') || libConfig.rootNotionPageId
-  )
+export default async function OGImage(req: NextApiRequest, res: NextApiResponse) {
+  const { searchParams } = new URL(req.url!);
+  const pageId = parsePageId(searchParams.get("id") || libConfig.rootNotionPageId);
   if (!pageId) {
-    return new Response('Invalid notion page id', { status: 400 })
+    return new Response("Invalid notion page id", { status: 400 });
   }
 
-  const pageInfoOrError = await getNotionPageInfo({ pageId })
-  if (pageInfoOrError.type === 'error') {
+  const pageInfoOrError = await getNotionPageInfo({ pageId });
+  if (pageInfoOrError.type === "error") {
     return res.status(pageInfoOrError.error.statusCode).send({
-      error: pageInfoOrError.error.message
-    })
+      error: pageInfoOrError.error.message,
+    });
   }
-  const pageInfo = pageInfoOrError.data
-  console.log(pageInfo)
+  const pageInfo = pageInfoOrError.data;
+  console.log(pageInfo);
 
   return new ImageResponse(
     <div
       style={{
-        position: 'relative',
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        backgroundColor: '#1F2027',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: 'black'
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        backgroundColor: "#1F2027",
+        alignItems: "center",
+        justifyContent: "center",
+        color: "black",
       }}
     >
       {pageInfo.image && (
         <img
           src={pageInfo.image}
           style={{
-            position: 'absolute',
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover'
+            position: "absolute",
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
           }}
         />
       )}
 
       <div
         style={{
-          position: 'relative',
+          position: "relative",
           width: 900,
           height: 465,
-          display: 'flex',
-          flexDirection: 'column',
-          border: '16px solid rgba(0,0,0,0.3)',
+          display: "flex",
+          flexDirection: "column",
+          border: "16px solid rgba(0,0,0,0.3)",
           borderRadius: 8,
-          zIndex: '1'
+          zIndex: "1",
         }}
       >
         <div
           style={{
-            width: '100%',
-            height: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-around',
-            backgroundColor: '#fff',
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-around",
+            backgroundColor: "#fff",
             padding: 24,
-            alignItems: 'center',
-            textAlign: 'center'
+            alignItems: "center",
+            textAlign: "center",
           }}
         >
-          {pageInfo.detail && (
-            <div style={{ fontSize: 32, opacity: 0 }}>{pageInfo.detail}</div>
-          )}
+          {pageInfo.detail && <div style={{ fontSize: 32, opacity: 0 }}>{pageInfo.detail}</div>}
 
           <div
             style={{
               fontSize: 70,
               fontWeight: 700,
-              fontFamily: 'Inter'
+              fontFamily: "Inter",
             }}
           >
             {pageInfo.title}
           </div>
 
-          {pageInfo.detail && (
-            <div style={{ fontSize: 32, opacity: 0.6 }}>{pageInfo.detail}</div>
-          )}
+          {pageInfo.detail && <div style={{ fontSize: 32, opacity: 0.6 }}>{pageInfo.detail}</div>}
         </div>
       </div>
 
       {pageInfo.authorImage && (
         <div
           style={{
-            position: 'absolute',
+            position: "absolute",
             top: 47,
             left: 104,
             height: 128,
             width: 128,
-            display: 'flex',
-            borderRadius: '50%',
-            border: '4px solid #fff',
-            zIndex: '5'
+            display: "flex",
+            borderRadius: "50%",
+            border: "4px solid #fff",
+            zIndex: "5",
           }}
         >
           <img
             src={pageInfo.authorImage}
             style={{
-              width: '100%',
-              height: '100%'
+              width: "100%",
+              height: "100%",
             }}
           />
         </div>
@@ -140,84 +125,75 @@ export default async function OGImage(
       height: 630,
       fonts: [
         {
-          name: 'Inter',
+          name: "Inter",
           data: interSemiBoldFont,
-          style: 'normal',
-          weight: 700
-        }
-      ]
-    }
-  )
+          style: "normal",
+          weight: 700,
+        },
+      ],
+    },
+  );
 }
 
 export async function getNotionPageInfo({
-  pageId
+  pageId,
 }: {
-  pageId: string
-}): Promise<
-  | { type: 'success'; data: NotionPageInfo }
-  | { type: 'error'; error: PageError }
-> {
+  pageId: string;
+}): Promise<{ type: "success"; data: NotionPageInfo } | { type: "error"; error: PageError }> {
   const recordMap = await notion.getPage(pageId, {
-    signFileUrls: true
-  })
+    signFileUrls: true,
+  });
 
-  const keys = Object.keys(recordMap?.block || {})
-  const block = getBlockValue(recordMap?.block?.[keys[0]!])
+  const keys = Object.keys(recordMap?.block || {});
+  const block = getBlockValue(recordMap?.block?.[keys[0]!]);
 
   if (!block) {
-    throw new Error('Invalid recordMap for page')
+    throw new Error("Invalid recordMap for page");
   }
 
-  const blockSpaceId = block.space_id
+  const blockSpaceId = block.space_id;
 
-  if (
-    blockSpaceId &&
-    libConfig.rootNotionSpaceId &&
-    blockSpaceId !== libConfig.rootNotionSpaceId
-  ) {
+  if (blockSpaceId && libConfig.rootNotionSpaceId && blockSpaceId !== libConfig.rootNotionSpaceId) {
     return {
-      type: 'error',
+      type: "error",
       error: {
         statusCode: 400,
-        message: `Notion page "${pageId}" belongs to a different workspace.`
-      }
-    }
+        message: `Notion page "${pageId}" belongs to a different workspace.`,
+      },
+    };
   }
 
-  const title = getBlockTitle(block, recordMap) || libConfig.name
+  const title = getBlockTitle(block, recordMap) || libConfig.name;
 
   const imageCoverPosition =
-    (block as PageBlock).format?.page_cover_position ??
-    libConfig.defaultPageCoverPosition
+    (block as PageBlock).format?.page_cover_position ?? libConfig.defaultPageCoverPosition;
   const imageObjectPosition = imageCoverPosition
     ? `center ${(1 - imageCoverPosition) * 100}%`
-    : undefined
+    : undefined;
 
   const imageBlockUrl = mapImageUrl(
-    getPageProperty<string>('Social Image', block, recordMap) ||
+    getPageProperty<string>("Social Image", block, recordMap) ||
       (block as PageBlock).format?.page_cover,
-    block
-  )
-  const imageFallbackUrl = mapImageUrl(libConfig.defaultPageCover, block)
+    block,
+  );
+  const imageFallbackUrl = mapImageUrl(libConfig.defaultPageCover, block);
 
-  const blockIcon = getBlockIcon(block, recordMap)
+  const blockIcon = getBlockIcon(block, recordMap);
   const authorImageBlockUrl = mapImageUrl(
     blockIcon && isUrl(blockIcon) ? blockIcon : undefined,
-    block
-  )
-  const authorImageFallbackUrl = mapImageUrl(libConfig.defaultPageIcon, block)
+    block,
+  );
+  const authorImageFallbackUrl = mapImageUrl(libConfig.defaultPageIcon, block);
 
   const [authorImage, image] = await Promise.all([
     getCompatibleImageUrl(authorImageBlockUrl, authorImageFallbackUrl),
-    getCompatibleImageUrl(imageBlockUrl, imageFallbackUrl)
-  ])
+    getCompatibleImageUrl(imageBlockUrl, imageFallbackUrl),
+  ]);
 
-  const author =
-    getPageProperty<string>('Author', block, recordMap) || libConfig.author
+  const author = getPageProperty<string>("Author", block, recordMap) || libConfig.author;
 
   return {
-    type: 'success',
+    type: "success",
     data: {
       pageId,
       title,
@@ -225,41 +201,44 @@ export async function getNotionPageInfo({
       image,
       authorImage,
       author,
-      imageObjectPosition
-    }
-  }
+      imageObjectPosition,
+    },
+  };
 }
 
 async function isUrlReachable(url: string | undefined | null): Promise<boolean> {
   if (!url) {
-    return false
+    return false;
   }
 
   try {
-    await ky.head(url)
-    return true
+    const response = await fetch(url, {
+      method: "HEAD",
+    });
+
+    return response.ok;
   } catch {
-    return false
+    return false;
   }
 }
 
 async function getCompatibleImageUrl(
   url: string | undefined | null,
-  fallbackUrl: string | undefined | null
+  fallbackUrl: string | undefined | null,
 ): Promise<string | undefined> {
-  const image = (await isUrlReachable(url)) ? url : fallbackUrl
+  const image = (await isUrlReachable(url)) ? url : fallbackUrl;
 
   if (image) {
-    const imageUrl = new URL(image)
+    const imageUrl = new URL(image);
 
-    if (imageUrl.host === 'images.unsplash.com') {
-      if (!imageUrl.searchParams.has('w')) {
-        imageUrl.searchParams.set('w', '1200')
-        imageUrl.searchParams.set('fit', 'max')
-        return imageUrl.toString()
+    if (imageUrl.host === "images.unsplash.com") {
+      if (!imageUrl.searchParams.has("w")) {
+        imageUrl.searchParams.set("w", "1200");
+        imageUrl.searchParams.set("fit", "max");
+        return imageUrl.toString();
       }
     }
   }
 
-  return image ?? undefined
+  return image ?? undefined;
 }
