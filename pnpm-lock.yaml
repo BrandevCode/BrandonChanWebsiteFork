@@ -29,9 +29,6 @@ importers:
       katex:
         specifier: ^0.18.4
         version: 0.18.4
-      ky:
-        specifier: ^2.0.2
-        version: 2.0.2
       lqip-modern:
         specifier: ^3.0.0
         version: 3.0.0(sharp@0.35.4(@types/node@26.3.0))
@@ -1172,10 +1169,6 @@ packages:
   katex@0.18.4:
     resolution: {integrity: sha512-IMPntbRLOU+eu88XDiFKqQ8Akhr9Tv7jDMXqPhjG9SI1JMA4DIgXk4x9k4skJz2NZJXBRbC+2pYBLj9olqcZow==}
     hasBin: true
-
-  ky@2.0.2:
-    resolution: {integrity: sha512-/GmXpo9F9W+f8n4Ivr2iH+7h7wL7jLbLKWkMlpflcCRb6kGjBfTlASEXaZ9qUgNTn4VgS0P2pwxxzQ4EM6Ulgg==}
-    engines: {node: '>=22'}
 
   loose-envify@1.4.0:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
@@ -2440,8 +2433,6 @@ snapshots:
   katex@0.18.4:
     dependencies:
       commander: 8.3.0
-
-  ky@2.0.2: {}
 
   loose-envify@1.4.0:
     dependencies:
