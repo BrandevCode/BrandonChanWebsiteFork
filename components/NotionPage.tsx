@@ -276,7 +276,8 @@ export function NotionPage({ site, recordMap, error, pageId }: types.PageProps) 
         rootPageId={site.rootNotionPageId}
         rootDomain={site.domain}
         fullPage={!isLiteMode}
-        previewImages={!!recordMap.preview_images}
+        // previewImages={!!recordMap.preview_images}
+        previewImages={false}
         showCollectionViewDropdown={false}
         showTableOfContents={showTableOfContents}
         minTableOfContentsItems={minTableOfContentsItems}
